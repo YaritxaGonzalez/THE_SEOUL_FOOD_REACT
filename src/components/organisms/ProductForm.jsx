@@ -26,7 +26,6 @@ function ProductForm({ form, onChange, onSubmit }) {
       <Input className="mb-3" type="number" min="0" name="price" placeholder="Precio" value={form.price} onChange={onChange} required />
       <Input className="mb-3" type="number" min="0" name="stock" placeholder="Stock" value={form.stock} onChange={onChange} required />
       <Input className="mb-3" name="description" placeholder="Descripción" value={form.description} onChange={onChange} />
-
       <Form.Group className="mb-3">
         {/* Selector de archivo oculto: lo abre el botón */}
         <Form.Control
@@ -38,7 +37,7 @@ function ProductForm({ form, onChange, onSubmit }) {
           onChange={onChange}
           hidden
         />
-        <Button type="button" className="neon-submit" onClick={() => fileInput.current.click()}>
+        <Button type="button" variant="primary" onClick={() => fileInput.current.click()}>
           Subir imagen del producto
         </Button>
 
@@ -48,7 +47,7 @@ function ProductForm({ form, onChange, onSubmit }) {
         {preview && <Image src={preview} alt="Vista previa del producto" className="neon-preview mt-2" />}
       </Form.Group>
 
-      <Button type="submit" className="neon-submit">Agregar producto</Button>
+      <Button type="submit" variant="primary">Agregar producto</Button>
     </Form>
   );
 }

@@ -268,22 +268,3 @@
     border: 2px solid rgba(255, 105, 180, 0.9);
     box-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
 }
-
-/* Botón "Agregar producto" */
-.btn.neon-submit {
-    width: 100%;
-    padding: 0.7rem 1rem;
-    border: 0;
-    border-radius: 12px;
-    font-weight: 600;
-    color: #fff;
-    background: linear-gradient(90deg, #0096ff, #ff69b4);
-    box-shadow: 0 0 14px rgba(255, 105, 180, 0.6);
-    transition: filter 0.3s, box-shadow 0.3s;
-}
-.btn.neon-submit:hover,
-.btn.neon-submit:focus-visible {
-    color: #fff;
-    filter: brightness(1.15);
-    box-shadow: 0 0 22px rgba(255, 105, 180, 0.9);
-}
