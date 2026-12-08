@@ -1,5 +1,4 @@
 import { api } from './api';
-import { API_ORIGIN } from './config';
 
 // Backend → frontend (los componentes siguen usando name, price, image...)
 function toProduct(p) {
@@ -10,8 +9,8 @@ function toProduct(p) {
     price: p.precio,
     stock: p.stock ?? 0,
     category: p.categoria,
-    // Las imágenes subidas viven en el backend; las del catálogo, en el frontend
-    image: p.imagen?.startsWith('/uploads/') ? `${API_ORIGIN}${p.imagen}` : p.imagen,
+    // Catálogo inicial: "/imagenes/..." (front). Subidas: URL completa de ImgBB.
+    image: p.imagen,
   };
 }
 
@@ -32,12 +31,22 @@ export async function getProducts() {
   return list.map(toProduct);
 }
 
-export async function createProduct(data) {
-  const created = await api.post('/productos', toPayload({ category: 'Ramyeon', ...data }));
-  return toProduct(created);
+export function uploadProductImage(id, file) {
+  const body = new FormData();
+  body.append('archivo', file); // mismo nombre que @RequestPart("archivo")
+  return api.post(`/productos/${id}/imagen`, body);
 }
 
-// El backend exige el producto completo; la imagen se omite para no pisar su ruta
+export async function createProduct({ imageFile, ...data }) {
+  const created = await api.post(
+    '/productos',
+    toPayload({ category: 'Ramyeon', ...data, image: undefined })
+  );
+  const final = imageFile ? await uploadProductImage(created.id, imageFile) : created;
+  return toProduct(final);
+}
+
+// El backend exige el producto completo; la imagen se omite para no pisar su URL
 export async function updateProduct(product, { price, stock }) {
   const updated = await api.put(
     `/productos/${product.id}`,

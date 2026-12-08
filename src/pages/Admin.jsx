@@ -6,11 +6,13 @@ import StockTable from '../components/organisms/StockTable';
 import ProductForm from '../components/organisms/ProductForm';
 import UsersPanel from '../components/organisms/UsersPanel';
 
-const EMPTY_FORM = { name: '', image: '', price: '', stock: '', description: '' };
+const EMPTY_FORM = { name: '', imageFile: null, price: '', stock: '', description: '' };
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
 function Admin() {
   const { products, addProduct, updateProduct, deleteProduct } = useProducts();
   const [form, setForm] = useState(EMPTY_FORM);
+  const [formKey, setFormKey] = useState(0);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
@@ -20,15 +22,18 @@ function Admin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const image = form.image.trim();
 
     // Validaciones antes de enviar al backend
     if (form.name.trim().length < 2) {
       setError('El nombre del producto debe tener al menos 2 caracteres.');
       return;
     }
-    if (image === '') {
-      setError('Ingresa la ruta de la imagen.');
+    if (!form.imageFile) {
+      setError('Selecciona una imagen.');
+      return;
+    }
+    if (form.imageFile.size > MAX_IMAGE_BYTES) {
+      setError('La imagen no puede superar 2 MB.');
       return;
     }
     if (Number(form.price) <= 0) {
@@ -43,12 +48,12 @@ function Admin() {
 
     try {
       await addProduct({
-        ...form,
+        ...form, // incluye imageFile
         name: form.name.trim(),
         description: form.description.trim(),
-        image: image.startsWith('/') || image.startsWith('http') ? image : '/' + image,
       });
       setForm(EMPTY_FORM);
+      setFormKey((k) => k + 1); // vuelve a montar el formulario y limpia el archivo
       setMessage('Producto agregado');
     } catch (err) {
       setError(err.message); // por ejemplo: "Ya existe un producto con ese nombre"
@@ -98,7 +103,7 @@ function Admin() {
         </Tab>
 
         <Tab eventKey="producto" title="Producto">
-          <ProductForm form={form} onChange={handleChange} onSubmit={handleSubmit} />
+          <ProductForm key={formKey} form={form} onChange={handleChange} onSubmit={handleSubmit} />
         </Tab>
 
         <Tab eventKey="usuarios" title="Usuarios" mountOnEnter>
