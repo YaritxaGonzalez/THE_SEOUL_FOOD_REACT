@@ -41,7 +41,7 @@ function ProductForm({ form, onChange, onSubmit }) {
           Subir imagen del producto
         </Button>
 
-        <Text variant="small" className="d-block neon-file-name mt-2">
+        <Text variant="small" className="d-block text-white text-break mt-2">
           {form.imageFile ? form.imageFile.name : 'Ninguna imagen seleccionada (máx. 2 MB)'}
         </Text>
         {preview && <Image src={preview} alt="Vista previa del producto" className="neon-preview mt-2" />}

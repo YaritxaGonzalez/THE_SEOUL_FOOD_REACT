@@ -251,12 +251,6 @@
 }
 
 /* ===== FORMULARIO DE PRODUCTO (Admin) ===== */
-.neon-file-name {
-    color: rgba(100, 200, 255, 0.95);
-    text-shadow: 0 0 6px rgba(0, 150, 255, 0.7);
-    word-break: break-all;
-}
-
 .neon-preview {
     display: block;
     width: 96px;
