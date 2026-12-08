@@ -90,3 +90,4 @@ describe('Admin', () => {
     expect(screen.getByText('Selecciona una imagen.')).toBeInTheDocument();
     expect(window.fetch).not.toHaveBeenCalled();
   });
+}
