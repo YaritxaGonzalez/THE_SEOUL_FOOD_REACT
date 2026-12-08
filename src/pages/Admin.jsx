@@ -8,6 +8,7 @@ import UsersPanel from '../components/organisms/UsersPanel';
 
 const EMPTY_FORM = { name: '', imageFile: null, price: '', stock: '', description: '' };
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']; // los que acepta el backend
 
 function Admin() {
   const { products, addProduct, updateProduct, deleteProduct } = useProducts();
@@ -32,6 +33,10 @@ function Admin() {
     }
     if (!form.imageFile) {
       setError('Selecciona una imagen.');
+      return;
+    }
+    if (!IMAGE_TYPES.includes(form.imageFile.type)) {
+      setError('Formato no permitido. Usa JPG, PNG o WEBP.');
       return;
     }
     if (form.imageFile.size > MAX_IMAGE_BYTES) {

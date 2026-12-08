@@ -32,7 +32,7 @@ function ProductForm({ form, onChange, onSubmit }) {
           ref={fileInput}
           type="file"
           name="imageFile"
-          accept="image/*"
+          accept="image/png,image/jpeg,image/webp"
           aria-label="Imagen del producto"
           onChange={onChange}
           hidden
@@ -42,7 +42,7 @@ function ProductForm({ form, onChange, onSubmit }) {
         </Button>
 
         <Text variant="small" className="d-block text-white text-break mt-2">
-          {form.imageFile ? form.imageFile.name : 'Ninguna imagen seleccionada (máx. 2 MB)'}
+          {form.imageFile ? form.imageFile.name : 'Ninguna imagen seleccionada (JPG, PNG o WEBP, máx. 2 MB)'}
         </Text>
         {preview?.file === form.imageFile && <Image src={preview.src} alt="Vista previa del producto" className="neon-preview mt-2" />}
       </Form.Group>
