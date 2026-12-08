@@ -249,3 +249,75 @@
     font-weight: 600;
     font-size: 1.1rem;
 }
+
+/* ===== FORMULARIO DE PRODUCTO (Admin) ===== */
+.neon-form {
+    max-width: 28rem;
+    margin: 1.5rem auto 2rem;
+    padding: 1.5rem;
+    text-align: left;
+    border-radius: 24px;
+    background: rgba(5, 5, 10, 0.75);
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(100, 200, 255, 0.9);
+    box-shadow:
+        0 0 10px rgba(0, 150, 255, 0.8),
+        0 0 30px rgba(0, 150, 255, 0.4),
+        inset 0 0 20px rgba(0, 150, 255, 0.25);
+    animation: hero-glow 4s ease-in-out infinite;   /* mismo pulso celeste ↔ rosa del hero */
+}
+
+.neon-form .form-control {
+    background: rgba(5, 5, 10, 0.6);
+    color: #fff;
+    border: 1px solid rgba(100, 200, 255, 0.5);
+    border-radius: 12px;
+}
+.neon-form .form-control::placeholder { color: rgba(100, 200, 255, 0.6); }
+.neon-form .form-control:focus {
+    background: rgba(5, 5, 10, 0.85);
+    color: #fff;
+    border-color: rgba(255, 105, 180, 0.9);
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+}
+
+.neon-file-name {
+    color: rgba(100, 200, 255, 0.95);
+    text-shadow: 0 0 6px rgba(0, 150, 255, 0.7);
+    word-break: break-all;
+}
+
+.neon-preview {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    background: #fff;
+    padding: 4px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 105, 180, 0.9);
+    box-shadow: 0 0 12px rgba(255, 105, 180, 0.6);
+}
+
+/* Botón "Agregar producto" */
+.btn.neon-submit {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #0096ff, #ff69b4);
+    box-shadow: 0 0 14px rgba(255, 105, 180, 0.6);
+    transition: filter 0.3s, box-shadow 0.3s;
+}
+.btn.neon-submit:hover,
+.btn.neon-submit:focus-visible {
+    color: #fff;
+    filter: brightness(1.15);
+    box-shadow: 0 0 22px rgba(255, 105, 180, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .neon-form { animation: none; }
+}
