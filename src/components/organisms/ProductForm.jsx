@@ -9,15 +9,15 @@ function ProductForm({ form, onChange, onSubmit }) {
   const fileInput = useRef(null);
   const [preview, setPreview] = useState(null);
 
-  // Vista previa de la imagen elegida (se libera la URL al cambiar o salir)
+  // Vista previa de la imagen elegida (se actualiza cuando el lector termina)
   useEffect(() => {
-    if (!form.imageFile) {
-      setPreview(null);
-      return;
-    }
-    const url = URL.createObjectURL(form.imageFile);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
+    if (!form.imageFile) return;
+    const reader = new FileReader();
+    reader.onload = () => setPreview({ file: form.imageFile, src: reader.result });
+    reader.readAsDataURL(form.imageFile);
+    return () => {
+      reader.onload = null;
+    };
   }, [form.imageFile]);
 
   return (
@@ -44,7 +44,7 @@ function ProductForm({ form, onChange, onSubmit }) {
         <Text variant="small" className="d-block text-white text-break mt-2">
           {form.imageFile ? form.imageFile.name : 'Ninguna imagen seleccionada (máx. 2 MB)'}
         </Text>
-        {preview && <Image src={preview} alt="Vista previa del producto" className="neon-preview mt-2" />}
+        {preview?.file === form.imageFile && <Image src={preview.src} alt="Vista previa del producto" className="neon-preview mt-2" />}
       </Form.Group>
 
       <Button type="submit" variant="primary">Agregar producto</Button>

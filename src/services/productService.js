@@ -42,8 +42,14 @@ export async function createProduct({ imageFile, ...data }) {
     '/productos',
     toPayload({ category: 'Ramyeon', ...data, image: undefined })
   );
-  const final = imageFile ? await uploadProductImage(created.id, imageFile) : created;
-  return toProduct(final);
+  if (!imageFile) return toProduct(created);
+  try {
+    return toProduct(await uploadProductImage(created.id, imageFile));
+  } catch (e) {
+    // Sin imagen el producto quedaría roto en el catálogo: se deshace la creación
+    await deleteProduct(created.id).catch(() => {});
+    throw e;
+  }
 }
 
 // El backend exige el producto completo; la imagen se omite para no pisar su URL
