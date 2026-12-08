@@ -17,7 +17,9 @@ function Admin() {
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value, files } = e.target;
+    // Los inputs de archivo entregan el File en `files`, no en `value`
+    setForm({ ...form, [name]: files ? files[0] ?? null : value });
   };
 
   const handleSubmit = async (e) => {

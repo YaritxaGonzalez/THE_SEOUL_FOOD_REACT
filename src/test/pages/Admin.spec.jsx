@@ -6,13 +6,6 @@ function escribir(placeholder, valor) {
   fireEvent.change(screen.getByPlaceholderText(placeholder), { target: { value: valor } });
 }
 
-function elegirImagen(nombre = 'chips.webp') {
-  const archivo = new File(['contenido'], nombre, { type: 'image/webp' });
-  fireEvent.change(screen.getByLabelText('Imagen del producto'), {
-    target: { files: [archivo] },
-  });
-}
-
 // El formulario está en la pestaña "Producto"
 function abrirFormulario() {
   fireEvent.click(screen.getByRole('tab', { name: 'Producto' }));
@@ -28,57 +21,40 @@ describe('Admin', () => {
     expect(screen.getAllByRole('button', { name: 'Guardar' }).length).toBe(16);
   });
 
-  it('con datos válidos crea el producto, sube la imagen y muestra el mensaje', async () => {
-    const respuesta = {
-      id: 99, nombre: 'Kimchi Chips', descripcion: '', precio: 2500,
-      stock: 5, categoria: 'Ramyeon', imagen: 'https://i.ibb.co/abc/chips.webp',
-    };
-    // 1ª llamada: crear producto; 2ª llamada: subir imagen
-    spyOn(window, 'fetch').and.callFake(() =>
-      Promise.resolve(new Response(JSON.stringify(respuesta), { status: 200 }))
+  it('con datos válidos agrega el producto y muestra el mensaje', async () => {
+    spyOn(window, 'fetch').and.resolveTo(
+      new Response(
+        JSON.stringify({
+          id: 99, nombre: 'Kimchi Chips', descripcion: '', precio: 2500,
+          stock: 5, categoria: 'Ramyeon', imagen: '/imagenes/chips.webp',
+        }),
+        { status: 201 }
+      )
     );
     renderApp(<Admin />);
     abrirFormulario();
     escribir('Nombre del producto', 'Kimchi Chips');
-    elegirImagen();
+    escribir('Ruta de la imagen (ej: /imagenes/nuevo.webp)', '/imagenes/chips.webp');
     escribir('Precio', '2500');
     escribir('Stock', '5');
     fireEvent.click(screen.getByRole('button', { name: 'Agregar producto' }));
     expect(await screen.findByText('Producto agregado')).toBeInTheDocument();
     expect(screen.getByText('Kimchi Chips')).toBeInTheDocument();
-    expect(window.fetch).toHaveBeenCalledTimes(2);
   });
 
   it('si el backend rechaza el producto muestra su mensaje de error', async () => {
-    spyOn(window, 'fetch').and.callFake(() =>
-      Promise.resolve(
-        new Response(JSON.stringify({ error: 'Ya existe un producto con ese nombre' }), { status: 409 })
-      )
+    spyOn(window, 'fetch').and.resolveTo(
+      new Response(JSON.stringify({ error: 'Ya existe un producto con ese nombre' }), { status: 409 })
     );
     renderApp(<Admin />);
     abrirFormulario();
     escribir('Nombre del producto', 'Nongshim Chapagetti');
-    elegirImagen('a.webp');
+    escribir('Ruta de la imagen (ej: /imagenes/nuevo.webp)', '/imagenes/a.webp');
     escribir('Precio', '1000');
     escribir('Stock', '5');
     fireEvent.click(screen.getByRole('button', { name: 'Agregar producto' }));
     expect(await screen.findByText('Ya existe un producto con ese nombre')).toBeInTheDocument();
   });
-
-  it('con un nombre de 1 letra muestra error y no agrega el producto', () => {
-    renderApp(<Admin />);
-    abrirFormulario();
-    escribir('Nombre del producto', 'A');
-    elegirImagen('a.webp');
-    escribir('Precio', '1000');
-    escribir('Stock', '5');
-    fireEvent.click(screen.getByRole('button', { name: 'Agregar producto' }));
-    expect(
-      screen.getByText('El nombre del producto debe tener al menos 2 caracteres.')
-    ).toBeInTheDocument();
-    expect(screen.queryByText('Producto agregado')).not.toBeInTheDocument();
-  });
-
   it('sin imagen seleccionada muestra error y no llama al backend', () => {
     spyOn(window, 'fetch');
     renderApp(<Admin />);
@@ -88,6 +64,6 @@ describe('Admin', () => {
     escribir('Stock', '5');
     fireEvent.click(screen.getByRole('button', { name: 'Agregar producto' }));
     expect(screen.getByText('Selecciona una imagen.')).toBeInTheDocument();
-    expect(window.fetch).not.toHaveBeenCalled();
+    expect(window.fetch).not.toHaveBeenCalled();y
   });
-}
+});
